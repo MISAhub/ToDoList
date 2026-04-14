@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="storage.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>Local Storage</title>
+</head>
+
+<body class="min-h-screen bg-gray-50 flex items-start justify-center pt-16 px-4">
+
+    <div class="container w-full max-w-md bg-white rounded-2xl shadow-sm border border-gray-200 p-6">
+
+        <h2 class="text-xl font-semibold text-gray-800 mb-5">To‑Do List</h2>
+
+        <form id="taskForm" class="flex gap-2 mb-6">
+
+            <input type="text" id="taskinput" placeholder="Add a new task…"
+                class="flex-1 px-4 py-2 text-sm text-gray-700 bg-gray-50 border border-gray-200 rounded-xl placeholder-gray-400" />
+
+            <button class="addBtn" type="submit"
+                class="w-10 h-10 flex items-center justify-center bg-indigo-500 hover:bg-indigo-600 text-white text-xl rounded-xl transition-all">+</button>
+
+        </form>
+
+        <ul id="taskList" class="space-y-2"></ul>
+        <p id="emptyMsg" class="text-sm text-gray-400 text-center mt-4">Keep adding tasks!</p>
+    </div>
+
+
+    <script>
+
+
+        // const btnAdd = document.querySelector('.addBtn');
+        const taskInput = document.getElementById('taskinput');
+        const taskList = document.getElementById('taskList');
+        const emptyMsg = document.getElementById('emptyMsg');
+
+        // btnAdd.addEventListener('click', addTask);
+
+        // ── Simple counter & store ──
+        let counter = 0;
+        let taskStore = {};
+
+        const form = document.getElementById('taskForm');
+        form.addEventListener('submit', function (e) {
+            e.preventDefault(); // stop page reload
+            addTask();
+        });
+
+
+        function addTask() {
+            const taskText = taskInput.value.trim();
+            if (!taskText) return;
+
+            const taskId = counter;
+            counter++;
+
+            taskStore[taskId] = taskText;
+            localStorage.setItem('taskStore', JSON.stringify(taskStore));
+            localStorage.setItem('counter', counter);
+
+            renderTask(taskId, taskText);
+            taskInput.value = '';
+            emptyMsg.style.display = 'none';
+
+        }
+
+        //unordered list item
+        function renderTask(taskId, taskText) {
+            const li = document.createElement('li');
+            li.className = 'flex items-center justify-between gap-3 px-4 py-3 bg-gray-50 border border-gray-100 rounded-xl'
+
+            // Task text
+            const span = document.createElement('span');
+            span.textContent = taskText;
+            span.className = 'flex-1 text-sm text-gray-700';
+
+
+            // Buttons wrapper
+            const actions = document.createElement('div');
+            actions.classList.add('task-actions');
+            actions.className = 'flex items-center gap-1';
+
+
+            // Complete button
+            const completeBtn = document.createElement('button');
+            completeBtn.classList.add('completeBtn');
+            completeBtn.textContent = '✓';
+            completeBtn.className = 'w-7 h-7 flex items-center justify-center text-xs bg-green-700 rounded-lg border border-gray-800 text-white';
+
+            completeBtn.addEventListener('click', function () {
+                const done = li.classList.toggle('opacity-60');
+                span.classList.toggle('line-through', done);
+                span.classList.toggle('text-gray-400', done);
+
+            });
+
+            // Delete button
+            const deleteBtn = document.createElement('button');
+            deleteBtn.classList.add('deleteBtn');
+            deleteBtn.textContent = '✕';
+            deleteBtn.className = 'w-7 h-7 flex items-center justify-center text-xs bg-red-700 rounded-lg border border-gray-800 text-white';
+
+            deleteBtn.addEventListener('click', function (event) {
+                event.stopPropagation(); // Prevents toggling completed
+
+                // ── remove from store and localStorage ──
+                delete taskStore[taskId];
+                localStorage.setItem('taskStore', JSON.stringify(taskStore));
+
+                taskList.removeChild(li);
+            });
+
+            actions.appendChild(completeBtn);
+            actions.appendChild(deleteBtn);
+
+            li.appendChild(span);
+            li.appendChild(actions);
+
+            taskList.appendChild(li);
+            taskInput.value = '';
+        }
+
+        // ── LOAD TASKS ON PAGE OPEN ───────────────────
+        function loadTasks() {
+            const savedStore = localStorage.getItem('taskStore');
+            const savedCounter = localStorage.getItem('counter');
+
+            if (savedStore) {
+                taskStore = JSON.parse(savedStore);
+                counter = parseInt(savedCounter);
+
+                Object.keys(taskStore).forEach(function (taskId) {
+                    renderTask(taskId, taskStore[taskId]);
+                });
+            }
+        }
+
+
+    </script>
+
+</body>
+
+</html>

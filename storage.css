@@ -1,0 +1,20 @@
+
+body {
+    font-family: Arial, sans-serif;
+    background: #efe3e3;
+    margin-top: 50px;
+}
+
+
+
+/* 
+// let count_tasks = 0;
+        // localStorage.setItem("count_tasks", count_tasks);
+
+        // if (task) {
+        //     count_tasks = parseInt(localStorage.getItem("count_tasks")) || 0;
+        //     localStorage.setItem('task' + count_tasks, task);
+        //     count_tasks = ++count_tasks;
+        //     localStorage.setItem("count_tasks", count_tasks);
+        //     taskInput.value = '';
+        // } */
