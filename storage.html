@@ -20,13 +20,12 @@
             <input type="text" id="taskinput" placeholder="Add a new task…"
                 class="flex-1 px-4 py-2 text-sm text-gray-700 bg-gray-50 border border-gray-200 rounded-xl placeholder-gray-400" />
 
-            <button class="addBtn" type="submit"
-                class="w-10 h-10 flex items-center justify-center bg-indigo-500 hover:bg-indigo-600 text-white text-xl rounded-xl transition-all">+</button>
+            <button class="addBtn" type="submit">+</button>
 
         </form>
 
         <ul id="taskList" class="space-y-2"></ul>
-        <p id="emptyMsg" class="text-sm text-gray-400 text-center mt-4">Keep adding tasks!</p>
+        <p id="emptyMsg" class="text-sm text-gray-400 text-center mt-4">No new task added yet!</p>
     </div>
 
 
@@ -37,6 +36,7 @@
         const taskInput = document.getElementById('taskinput');
         const taskList = document.getElementById('taskList');
         const emptyMsg = document.getElementById('emptyMsg');
+        const form = document.getElementById('taskForm');
 
         // btnAdd.addEventListener('click', addTask);
 
@@ -44,7 +44,6 @@
         let counter = 0;
         let taskStore = {};
 
-        const form = document.getElementById('taskForm');
         form.addEventListener('submit', function (e) {
             e.preventDefault(); // stop page reload
             addTask();
@@ -81,13 +80,11 @@
 
             // Buttons wrapper
             const actions = document.createElement('div');
-            actions.classList.add('task-actions');
             actions.className = 'flex items-center gap-1';
 
 
             // Complete button
             const completeBtn = document.createElement('button');
-            completeBtn.classList.add('completeBtn');
             completeBtn.textContent = '✓';
             completeBtn.className = 'w-7 h-7 flex items-center justify-center text-xs bg-green-700 rounded-lg border border-gray-800 text-white';
 
@@ -138,8 +135,8 @@
                 });
             }
         }
-
-
+        loadTasks(); // calls the function when page loads
+    
     </script>
 
 </body>
